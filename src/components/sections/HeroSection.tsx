@@ -12,7 +12,7 @@ export function HeroSection() {
 
   return (
     <section className="cs-hero">
-      <div className="section-container" style={{ height: "100%", flex: "1 0 0" }}>
+      <div className="section-container cs-hero__container">
         <div className="cs-hero__grid">
           <div className="cs-hero__left">
             <Navbar variant="hero" />
@@ -97,9 +97,9 @@ export function HeroSection() {
                   </div>
                 </div>
 
-                <div className="cs-reputation__divider" />
+                <div className="cs-reputation__divider hidden-mobile" />
 
-                <div className="cs-reputation__metric">
+                <div className="cs-reputation__metric hidden-mobile">
                   <AnimatedCounter
                     end={reputation.reviews}
                     delayMs={1200}

@@ -13,6 +13,12 @@
   overflow: visible;
 }
 
+.cs-hero__container {
+  height: 100%;
+  flex: 1 0 0;
+  min-height: 0;
+}
+
 .cs-hero__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(1px, 1fr));
@@ -139,8 +145,6 @@
   width: 100%;
   padding: 24px 40px;
   border-radius: var(--radius-xl);
-  border: 1px solid var(--color-black-15);
-  background-color: var(--color-white);
 }
 
 .cs-reputation__badge {
@@ -159,13 +163,13 @@
 .cs-reputation__badge-text {
   text-align: center;
   color: var(--color-black);
-  line-height: 1.2;
+  line-height: 1.28;
 }
 
 .cs-reputation__metrics {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 32px;
 }
 
 .cs-reputation__metric {
@@ -177,7 +181,7 @@
 
 .cs-reputation__divider {
   width: 1px;
-  height: 36px;
+  height: 40px;
   background-color: var(--color-black-15);
   flex-shrink: 0;
 }
@@ -196,22 +200,28 @@
 
 @media (max-width: 1199.98px) {
   .cs-hero {
-    height: auto;
+    height: 100vh;
     max-height: 1440px;
     min-height: 1024px;
   }
   .cs-hero__grid {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 24px 40px;
+    flex: 1 0 0;
+    min-height: 0;
   }
   .cs-hero__left {
     padding: 24px 24px 0;
-    flex: 1 0 auto;
+    flex: 1 0 0;
+    height: auto;
+    min-height: 0;
+    width: 100%;
   }
   .cs-hero__right {
     height: 400px;
     width: 100%;
+    flex: none;
   }
 }
 
@@ -221,19 +231,33 @@
     max-height: unset;
     min-height: unset;
   }
+  .cs-hero__container {
+    height: auto;
+    flex: none;
+  }
   .cs-hero__grid {
+    flex: none;
+    height: auto;
     gap: 16px;
   }
   .cs-hero__left {
+    flex: none;
+    height: auto;
     padding: 12px 12px 0;
+    gap: 0;
   }
   .cs-hero__center {
+    flex: none;
+    height: auto;
     padding: 64px 0;
+    gap: 28px;
   }
   .cs-hero__title {
     max-width: 320px;
   }
   .cs-hero__right {
+    flex: none;
+    width: 100%;
     height: auto;
     aspect-ratio: 1 / 1;
     max-height: 400px;
@@ -241,13 +265,18 @@
     padding: 16px;
   }
   .cs-reputation {
-    padding: 18px 20px;
-    gap: 12px;
+    padding: 20px 24px;
+    gap: 16px;
+    justify-content: flex-start;
     border-radius: var(--radius-lg);
   }
-  .cs-reputation__laurel {
-    width: 11px;
-    height: 26px;
+  .cs-reputation__metrics {
+    flex: 1 0 0;
+    justify-content: center;
+    gap: 0;
+  }
+  .cs-reputation__metric {
+    flex: 1 0 0;
   }
 }
 
