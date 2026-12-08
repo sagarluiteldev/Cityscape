@@ -1,0 +1,351 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-font-smoothing: inherit;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  color: var(--color-black);
+  background-color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--color-black-15);
+  color: var(--color-black);
+}
+
+.surface-dark ::selection {
+  background-color: var(--color-white-15);
+  color: var(--color-white);
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Typography Presets (exact 1:1 from Framer presets) */
+.text-h1 {
+  font-family: var(--font-sans);
+  font-size: 54px;
+  font-weight: 500;
+  line-height: 112%;
+  letter-spacing: -0.01em;
+}
+
+.text-h2 {
+  font-family: var(--font-sans);
+  font-size: 54px;
+  font-weight: 500;
+  line-height: 112%;
+  letter-spacing: -0.01em;
+}
+
+.text-h3 {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 128%;
+  letter-spacing: 0em;
+}
+
+.text-display-lg {
+  font-family: var(--font-sans);
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 104%;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-display-md {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 104%;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-info-lg {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 104%;
+  letter-spacing: -0.03em;
+}
+
+.text-body-lg {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 128%;
+  letter-spacing: 0em;
+}
+
+.text-body-md {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 128%;
+  letter-spacing: 0em;
+}
+
+.text-body-sm {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 128%;
+  letter-spacing: 0em;
+}
+
+.text-body-xs {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 136%;
+  letter-spacing: 0em;
+}
+
+.text-micro {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 136%;
+  letter-spacing: 0em;
+}
+
+@media (max-width: 767.98px) {
+  .text-h1 {
+    font-size: 36px;
+  }
+  .text-h2 {
+    font-size: 32px;
+  }
+  .text-h3,
+  .text-body-lg {
+    font-size: 20px;
+  }
+  .text-display-lg {
+    font-size: 48px;
+  }
+  .text-display-md {
+    font-size: 32px;
+  }
+  .text-info-lg {
+    font-size: 24px;
+  }
+}
+
+/* Breakpoint visibility utilities */
+@media (min-width: 1200px) {
+  .hidden-desktop {
+    display: none !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .hidden-tablet {
+    display: none !important;
+  }
+}
+@media (max-width: 767.98px) {
+  .hidden-mobile {
+    display: none !important;
+  }
+}
+
+/* Layout shell & Grain overlay */
+.page-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--color-white);
+}
+
+.page-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  flex: 1 0 auto;
+}
+
+.section-container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Animated Grain Overlay */
+.grain-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  z-index: 999;
+}
+
+.grain-texture {
+  position: absolute;
+  inset: -200%;
+  width: 400%;
+  height: 400%;
+  background-image: url(/assets/rR6HYXBrMmX4cRpXfXUOvpvpB0.png);
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  opacity: 0.03;
+  animation: grain-shift 8s steps(10, start) infinite;
+  will-change: transform;
+}
+
+@keyframes grain-shift {
+  0% {
+    transform: translate3d(0%, 0%, 0);
+  }
+  10% {
+    transform: translate3d(-5%, -10%, 0);
+  }
+  20% {
+    transform: translate3d(-15%, 5%, 0);
+  }
+  30% {
+    transform: translate3d(7%, -25%, 0);
+  }
+  40% {
+    transform: translate3d(-5%, 25%, 0);
+  }
+  50% {
+    transform: translate3d(-15%, 10%, 0);
+  }
+  60% {
+    transform: translate3d(15%, 0%, 0);
+  }
+  70% {
+    transform: translate3d(0%, 15%, 0);
+  }
+  80% {
+    transform: translate3d(3%, 35%, 0);
+  }
+  90% {
+    transform: translate3d(-10%, 10%, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0%, 0);
+  }
+}
+
+/* Pulsing Status Dots (Caption & Host online badge) */
+@keyframes dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+}
+
+.pulse-dot {
+  animation: dot-pulse 1.26s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Marquee keyframes (compositor-only transforms) */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  animation: marquee-left var(--marquee-duration, 25s) linear infinite;
+}
+
+.marquee-track-right {
+  animation: marquee-right var(--marquee-duration, 25s) linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track-pauseable {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain-texture,
+  .pulse-dot,
+  .marquee-track-left,
+  .marquee-track-right {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,381 @@
+/* Shared UI Primitive Styles */
+
+/* Primary & Secondary Action Buttons */
+.cs-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  width: fit-content;
+  border-radius: 1000px;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-btn--primary-dark {
+  padding: 4px 20px 4px 4px;
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.cs-btn--primary-light {
+  padding: 4px 20px 4px 4px;
+  background-color: var(--color-white);
+  color: var(--color-black);
+}
+
+.cs-btn--secondary-dark {
+  padding: 12px 18px;
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.cs-btn--secondary-light {
+  padding: 12px 18px;
+  background-color: var(--color-white);
+  color: var(--color-black);
+}
+
+.cs-btn__icon-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  will-change: transform;
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-btn--primary-dark .cs-btn__icon-circle {
+  background-color: var(--color-white);
+  color: var(--color-black);
+}
+
+.cs-btn--primary-light .cs-btn__icon-circle {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.cs-btn__label-wrap {
+  display: inline-block;
+  white-space: nowrap;
+  padding-bottom: 1px;
+  will-change: transform;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Primary button Framer spring swap: padding/order visual equivalent */
+@media (hover: hover) {
+  .cs-btn--primary-dark:hover,
+  .cs-btn--primary-light:hover {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+  }
+
+  .cs-btn--primary-dark:hover .cs-btn__icon-circle,
+  .cs-btn--primary-light:hover .cs-btn__icon-circle {
+    background-color: var(--color-white);
+    color: var(--color-accent);
+    transform: translateX(calc(var(--label-width, 94px) + 32px)) rotate(360deg);
+  }
+
+  .cs-btn--primary-dark:hover .cs-btn__label-wrap,
+  .cs-btn--primary-light:hover .cs-btn__label-wrap {
+    transform: translateX(-44px);
+  }
+
+  .cs-btn--secondary-dark:hover,
+  .cs-btn--secondary-light:hover {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+  }
+}
+
+/* Circular Icon Button (White surface -> Indigo hover) */
+.cs-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid var(--color-black-15);
+  background-color: var(--color-white);
+  color: var(--color-black);
+  transition:
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-icon-btn--lg {
+  width: 56px;
+  height: 56px;
+  padding: 16px;
+}
+
+.cs-icon-btn--md {
+  width: 45px;
+  height: 45px;
+  padding: 12px;
+}
+
+.cs-icon-btn--sm {
+  width: 40px;
+  height: 40px;
+  padding: 12px;
+}
+
+@media (hover: hover) {
+  .cs-icon-btn:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-white);
+  }
+}
+
+/* Location Pill */
+.cs-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 8px 14px 9px;
+  border-radius: 1000px;
+  border: 1px solid var(--color-black-15);
+  background-color: rgba(30, 30, 30, 0);
+  color: var(--color-black-70);
+  overflow: hidden;
+  transition:
+    color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-pill__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  opacity: 0;
+  margin-left: -6px;
+  overflow: hidden;
+  transition:
+    width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+}
+
+@media (hover: hover) {
+  .cs-pill:hover {
+    background-color: var(--color-black-03);
+    color: var(--color-black);
+  }
+
+  .cs-pill:hover .cs-pill__arrow {
+    width: 14px;
+    margin-left: 0;
+    opacity: 1;
+  }
+}
+
+/* Caption Badge */
+.cs-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cs-caption__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cs-caption--dark .cs-caption__dot {
+  background-color: var(--color-black);
+}
+
+.cs-caption--dark .cs-caption__text {
+  color: var(--color-black-70);
+}
+
+.cs-caption--light .cs-caption__dot {
+  background-color: var(--color-white);
+}
+
+.cs-caption--light .cs-caption__text {
+  color: var(--color-white-70);
+}
+
+/* Section Heading (Exact Center vs Left variants) */
+.cs-sec-heading {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.cs-sec-heading--centered,
+.cs-sec-heading--split {
+  align-items: center;
+}
+
+.cs-sec-heading--stacked-left {
+  align-items: flex-start;
+}
+
+.cs-sec-heading__left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.cs-sec-heading--centered .cs-sec-heading__left,
+.cs-sec-heading--split .cs-sec-heading__left {
+  align-items: center;
+  max-width: 440px;
+}
+
+.cs-sec-heading--stacked-left .cs-sec-heading__left {
+  align-items: flex-start;
+  max-width: 440px;
+}
+
+.cs-sec-heading--centered .cs-sec-heading__title,
+.cs-sec-heading--split .cs-sec-heading__title {
+  text-align: center;
+}
+
+.cs-sec-heading--stacked-left .cs-sec-heading__title {
+  text-align: left;
+}
+
+@media (max-width: 767.98px) {
+  .cs-sec-heading {
+    gap: 28px;
+  }
+  .cs-sec-heading__left {
+    gap: 10px;
+  }
+  .cs-sec-heading--centered .cs-sec-heading__left,
+  .cs-sec-heading--split .cs-sec-heading__left,
+  .cs-sec-heading--stacked-left .cs-sec-heading__left {
+    max-width: 264px;
+  }
+}
+
+/* Image Button inside Nav Drawer */
+.cs-img-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 48px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-black-15);
+  background-color: var(--color-black-03);
+  overflow: hidden;
+  width: 100%;
+  color: var(--color-white);
+}
+
+.cs-img-btn__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-img-btn__scrim {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-black-25);
+  opacity: 0;
+  z-index: 2;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-img-btn__content {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cs-img-btn__arrows {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cs-img-btn__arrow {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-img-btn__arrow--in {
+  transform: translate(-24px, 24px);
+}
+
+@media (hover: hover) {
+  .cs-img-btn:hover .cs-img-btn__bg {
+    transform: scale(1.03);
+  }
+  .cs-img-btn:hover .cs-img-btn__scrim {
+    opacity: 1;
+  }
+  .cs-img-btn:hover .cs-img-btn__arrow--out {
+    transform: translate(24px, -24px);
+  }
+  .cs-img-btn:hover .cs-img-btn__arrow--in {
+    transform: translate(0, 0);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .cs-img-btn {
+    padding: 40px 24px;
+  }
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  .cs-btn,
+  .cs-btn__icon-circle,
+  .cs-btn__label-wrap,
+  .cs-icon-btn,
+  .cs-pill,
+  .cs-pill__arrow,
+  .cs-img-btn__bg,
+  .cs-img-btn__scrim,
+  .cs-img-btn__arrow {
+    transition: none !important;
+  }
+}

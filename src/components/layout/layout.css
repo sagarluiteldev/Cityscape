@@ -1,0 +1,442 @@
+/* Navbar & Footer Styles */
+
+/* Header / Nav Bar */
+.cs-nav-wrapper {
+  position: relative;
+  width: 100%;
+  z-index: 40;
+}
+
+.cs-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 16px;
+}
+
+.cs-nav-bar--internal {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 24px 40px;
+}
+
+.cs-nav-bar--internal .cs-nav-bar {
+  justify-content: center;
+}
+
+/* Brand Logo Pill (Transparent + 1px border -> Indigo Hover) */
+.cs-brand-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 12px 18px 13px 18px;
+  border-radius: 1000px;
+  border: 1px solid var(--color-black-15);
+  background-color: rgba(114, 76, 249, 0);
+  color: var(--color-black);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition:
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .cs-brand-link:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-white);
+  }
+}
+
+.cs-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Morphing Menu Button (45x45px white circle -> Indigo hover; X only when Opened) */
+.cs-menu-btn {
+  position: relative;
+  width: 45px;
+  height: 45px;
+  padding: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--color-black-15);
+  background-color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-menu-btn__lines {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+.cs-menu-btn__line {
+  position: absolute;
+  left: 50%;
+  width: 12px;
+  height: 1px;
+  border-radius: 1000px;
+  background-color: var(--color-black);
+  transform: translateX(-50%);
+  transition:
+    top 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    bottom 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease,
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-menu-btn__line--top {
+  bottom: 4px;
+}
+
+.cs-menu-btn__line--mid {
+  top: calc(50% - 0.5px);
+}
+
+.cs-menu-btn__line--bot {
+  top: 4px;
+}
+
+@media (hover: hover) {
+  .cs-menu-btn:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  .cs-menu-btn:hover .cs-menu-btn__line {
+    background-color: var(--color-white);
+  }
+}
+
+.cs-menu-btn--open .cs-menu-btn__line--top {
+  bottom: unset;
+  top: calc(50% - 0.5px);
+  transform: translateX(-50%) rotate(-45deg);
+}
+
+.cs-menu-btn--open .cs-menu-btn__line--mid {
+  opacity: 0;
+  transform: translateX(-50%) scaleX(0);
+}
+
+.cs-menu-btn--open .cs-menu-btn__line--bot {
+  top: calc(50% - 0.5px);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* Open Nav Drawer Panel (Matches .framer-xg6ykg: 3x2 grid + bottom full-width ImageButton) */
+.cs-nav-drawer {
+  position: absolute;
+  top: 49px;
+  left: 0;
+  right: 0;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-black-15);
+  border-radius: var(--radius-xl);
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0px 40px 80px 0px var(--color-black-15);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    top 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.4s;
+}
+
+.cs-nav-drawer--open {
+  top: 53px;
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  transition:
+    top 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.cs-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(1px, 1fr));
+  grid-template-rows: repeat(2, min-content);
+  width: 100%;
+}
+
+.cs-nav-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 9px 12px 10px;
+  color: var(--color-black);
+  border-bottom: 1px solid var(--color-black-15);
+  border-right: 1px solid var(--color-black-15);
+  overflow: hidden;
+  transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-nav-item:nth-child(3n) {
+  border-right: none;
+}
+
+.cs-nav-item:nth-child(n + 4) {
+  border-bottom: none;
+}
+
+.cs-nav-item__title {
+  color: inherit;
+  z-index: 2;
+}
+
+.cs-nav-item__subtitle {
+  color: var(--color-black-70);
+  z-index: 2;
+}
+
+.cs-nav-item__caret {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  color: var(--color-black);
+  z-index: 1;
+  transition:
+    right 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .cs-nav-item:hover {
+    color: var(--color-black-70);
+  }
+  .cs-nav-item:hover .cs-nav-item__caret {
+    right: 12px;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .cs-nav-bar--internal {
+    padding: 24px 28px;
+  }
+  .cs-nav-drawer {
+    padding: 12px;
+  }
+  .cs-nav-grid {
+    grid-template-columns: repeat(2, minmax(1px, 1fr));
+    grid-template-rows: auto;
+  }
+  .cs-nav-item:nth-child(3n) {
+    border-right: 1px solid var(--color-black-15);
+  }
+  .cs-nav-item:nth-child(2n) {
+    border-right: none;
+  }
+  .cs-nav-item:nth-child(n + 4) {
+    border-bottom: 1px solid var(--color-black-15);
+  }
+  .cs-nav-item:nth-child(n + 5) {
+    border-bottom: none;
+  }
+}
+
+/* Footer */
+.cs-footer {
+  width: 100%;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64px 0 16px;
+  overflow: hidden;
+}
+
+.cs-footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 200px;
+  width: 100%;
+}
+
+.cs-footer__top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(1px, 1fr));
+  gap: 0 40px;
+  padding: 0 24px;
+  width: 100%;
+}
+
+.cs-footer__heading-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.cs-footer__heading-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 584px;
+}
+
+.cs-footer__menus {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(1px, 1fr));
+  gap: 32px 40px;
+  width: 100%;
+}
+
+.cs-footer__col--menu {
+  grid-row: span 2;
+}
+
+.cs-footer__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cs-footer__col-label {
+  color: var(--color-white-70);
+  user-select: none;
+}
+
+.cs-footer__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cs-footer__link {
+  display: inline-block;
+  padding: 4px 0;
+  color: var(--color-white);
+  transition: color 0.3s cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+@media (hover: hover) {
+  .cs-footer__link:hover {
+    color: var(--color-white-70);
+  }
+}
+
+.cs-footer__legal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.cs-footer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  width: 100%;
+  color: var(--color-white-70);
+}
+
+.cs-footer__back-top {
+  color: var(--color-white-70);
+  transition: color 0.3s cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+@media (hover: hover) {
+  .cs-footer__back-top:hover {
+    color: var(--color-white);
+  }
+}
+
+.cs-footer__big-logo {
+  position: relative;
+  width: 100%;
+  padding: 64px 64px 56px;
+  border-radius: var(--radius-3xl);
+  border: 1px solid var(--color-white-15);
+  background-color: var(--color-white-05);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs-footer__big-logo-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  transform: scale(1.1);
+}
+
+.cs-footer__big-logo-scrim {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(30, 30, 30, 0.25);
+  z-index: 2;
+}
+
+.cs-footer__big-logo-wordmark {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  aspect-ratio: 1280 / 224;
+  object-fit: contain;
+  user-select: none;
+}
+
+@media (max-width: 1199.98px) {
+  .cs-footer__top {
+    grid-template-columns: 1fr;
+    gap: 80px 40px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .cs-footer {
+    padding: 48px 0 16px;
+  }
+  .cs-footer__inner {
+    gap: 144px;
+  }
+  .cs-footer__top {
+    gap: 64px 40px;
+    padding: 0 12px;
+  }
+  .cs-footer__menus {
+    gap: 40px;
+  }
+  .cs-footer__col--contact {
+    grid-column: span 2;
+  }
+  .cs-footer__bar {
+    padding: 0 12px;
+  }
+  .cs-footer__big-logo {
+    padding: 36px 28px 30px;
+    border-radius: var(--radius-2xl);
+  }
+}

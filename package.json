@@ -10,16 +10,10 @@
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
-    "@headlessui/react": "^2.2.10",
-    "@tailwindcss/vite": "^4.3.0",
-    "clsx": "^2.1.1",
-    "framer-motion": "^12.40.0",
     "gsap": "^3.12.5",
     "lenis": "^1.1.18",
     "react": "^19.2.6",
-    "react-dom": "^19.2.6",
-    "tailwind-merge": "^3.6.0",
-    "tailwindcss": "^4.3.0"
+    "react-dom": "^19.2.6"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
